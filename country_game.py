@@ -2,7 +2,7 @@ import json ,random ,os
 from rich import print
 
 def get_state():
-    json_file = os.path.join("State Game","states.json")
+    json_file = os.path.join("states.json")
     with open(json_file, "r") as f:
         data = json.load(f)
 
@@ -11,7 +11,7 @@ def get_state():
     # state_name = state_data['state']
 
 
-    picture_file = os.path.join("State Game","mapsicon-master","us",state_iso, "1024.png")
+    picture_file = os.path.join("mapsicon-master","us",state_iso, "1024.png")
     flask_picture_file = f"mapsicon-master/us/{state_iso}/1024.png"
     
     return flask_picture_file,state_data
