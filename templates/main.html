@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+    {%if show_state==False%}
+    <form method="POST" action="/get_state">
+         <input type="submit" value="Get State">
+         <h3>Points: {{points}}</h3>
+         <h3>Total Questions: {{total_questions}}</h3>
+         <h3>Correct in a Row: {{streak}}</h3>
+         <h1>{{value}}</h1>
+    </form>
+    {% endif %}
+    {%if show_state%}
+        <img src="{{ url_for('static', filename=source_image) }}">
+        <form method="POST" action="/check">
+            <input type="text" name="state">
+            <input type="submit" value="Submit">
+            
+        </form>
+    {%endif%}
+<body>
+   
+</body>
+</html>
